@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#062f2b">
+  <title>Tài xế Xanh SM - Thành phố xanh</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2300bfa5'/%3E%3Ctext x='16' y='23' font-size='22' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23022d26'%3EX%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+  <script type="module" src="game.js"></script>
+</head>
+<body>
+  <main id="game">
+    <div id="view" aria-label="Thành phố 3D"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">X</span><span>XANH SM <small>TÀI XẾ THÀNH PHỐ</small></span></div>
+      <div class="stats">
+        <div class="stat"><span>Ví tài xế</span><strong id="money">0 đ</strong></div>
+        <div class="stat"><span>Pin</span><strong><i class="battery-icon"></i><b id="battery">100%</b></strong></div>
+        <div class="stat"><span>Tốc độ</span><strong><b id="speed">0</b> <small>km/h</small></strong></div>
+        <div class="stat rating"><span>Đánh giá</span><strong><b id="rating">5.0</b> <em>★</em></strong></div>
+      </div>
+    </header>
+
+    <section id="trip-card" class="glass card" hidden>
+      <div class="card-heading"><span class="pulse"></span><span id="trip-state">CUỐC MỚI</span><button id="dismiss-offer" class="icon-button" aria-label="Bỏ qua cuốc">×</button></div>
+      <div class="route-row"><span class="route-dot pickup-dot"></span><div><small>ĐÓN KHÁCH</small><strong id="pickup-name">Bến xe trung tâm</strong></div></div>
+      <div class="route-row"><span class="route-dot drop-dot"></span><div><small>TRẢ KHÁCH</small><strong id="drop-name">Phố đi bộ</strong></div></div>
+      <div class="fare-line"><span id="trip-distance">2,4 km</span><strong id="trip-fare">45.000 đ</strong></div>
+      <div class="card-actions"><button id="accept-trip" class="primary-button">Nhận cuốc</button><button id="skip-trip" class="secondary-button">Bỏ qua</button></div>
+    </section>
+
+    <div class="map-card glass">
+      <canvas id="minimap" width="160" height="160" aria-label="Bản đồ nhỏ"></canvas>
+      <span class="map-label">BẢN ĐỒ</span>
+    </div>
+
+    <div class="left-actions">
+      <button id="shop-button" class="round-button glass" aria-label="Mở cửa hàng"><span>▣</span><small>Cửa hàng</small></button>
+      <button id="camera-button" class="round-button glass" aria-label="Đổi góc camera"><span>◉</span><small>Góc nhìn</small></button>
+    </div>
+
+    <div id="toast" class="toast glass" aria-live="polite"></div>
+    <div class="speedometer glass"><span>VẬN TỐC</span><strong><b id="speed-large">0</b><small>km/h</small></strong><div class="speed-track"><i id="speed-bar"></i></div></div>
+    <div id="charging" class="charging glass" hidden>⚡ ĐANG SẠC PIN <span id="charge-cost"></span></div>
+
+    <div class="touch-controls" aria-label="Điều khiển cảm ứng">
+      <div class="steering-pad">
+        <button data-control="left" aria-label="Rẽ trái">◀</button>
+        <button data-control="right" aria-label="Rẽ phải">▶</button>
+      </div>
+      <div class="pedal-pad">
+        <button data-control="brake" class="brake" aria-label="Phanh">PHANH</button>
+        <button data-control="throttle" class="throttle" aria-label="Ga">GA</button>
+        <button data-control="reverse" class="reverse" aria-label="Lùi">LÙI</button>
+      </div>
+    </div>
+
+    <section id="shop-modal" class="modal-backdrop" hidden>
+      <div class="shop-panel glass">
+        <div class="shop-title"><div><small>ĐỔI XE, ĐỔI HÀNH TRÌNH</small><h1>Gara Xanh SM</h1></div><button id="close-shop" class="icon-button" aria-label="Đóng">×</button></div>
+        <p class="shop-intro">Dùng tiền cước để mở khóa xe điện mới.</p>
+        <div id="vehicle-list" class="vehicle-list"></div>
+        <div class="shop-footer">Ví hiện có <strong id="shop-money">0 đ</strong></div>
+      </div>
+    </section>
+    <div class="help glass"><b>WASD</b> / <b>↑←↓→</b> lái xe <span>•</span> <b>Space</b> phanh</div>
+  </main>
+</body>
+</html>
